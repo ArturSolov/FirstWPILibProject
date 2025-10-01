@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -12,7 +13,16 @@ import edu.wpi.first.wpilibj.RobotBase;
  * call.
  */
 public final class Main {
-  private Main() {}
+  private Main() {
+
+    int CAN_ID=0;
+    TalonFX krakenMotor=new TalonFX(CAN_ID);
+    krakenMotor.set(0.25);
+    krakenMotor.setControl(new VoltageOut())
+
+
+
+  }
 
   /**
    * Main initialization function. Do not perform any initialization here.
@@ -20,6 +30,7 @@ public final class Main {
    * <p>If you change your main robot class, change the parameter type.
    */
   public static void main(String... args) {
+    
     RobotBase.startRobot(Robot::new);
   }
 }
